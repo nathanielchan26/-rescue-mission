@@ -1,0 +1,14 @@
+{
+  "name": "听写 Master",
+  "short_name": "听写",
+  "lang": "zh-SG",
+  "description": "为中文听写学习者设计的友善练习工具，支持词汇管理、分阶段学习与书写练习。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3eb",
+  "theme_color": "#f6f3eb",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

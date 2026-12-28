@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-SG">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3eb">
+    <meta name="description" content="为中文听写学习者设计的友善练习工具，支持词汇管理、分阶段学习与书写练习。">
+    <title>听写 Master</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page="home" aria-label="听写 Master 首页">
+          <span class="brand-mark">听</span>
+          <span class="brand-copy"><strong>听写 Master</strong><small>中文听写练习</small></span>
+        </a>
+        <nav class="main-nav" aria-label="应用导航">
+          <section class="nav-branch is-open" data-nav-branch="study">
+            <button class="nav-branch-trigger" data-action="toggle-nav-branch" data-branch="study" aria-expanded="true" aria-controls="nav-study">
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg></span>
+              <span class="nav-branch-label"><strong>学习与练习</strong><small>Study &amp; Practice</small></span>
+              <svg class="branch-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-children" id="nav-study">
+              <button class="nav-child active" data-page="home">今日学习</button>
+              <button class="nav-child" data-page="study">学习路径</button>
+              <button class="nav-child" data-page="arena">词语替换</button>
+            </div>
+          </section>
+          <section class="nav-branch" data-nav-branch="library">
+            <button class="nav-branch-trigger" data-action="toggle-nav-branch" data-branch="library" aria-expanded="false" aria-controls="nav-library">
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h8"/></svg></span>
+              <span class="nav-branch-label"><strong>词库与打印</strong><small>Library &amp; Print</small></span>
+              <svg class="branch-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-children" id="nav-library">
+              <button class="nav-child" data-page="lists">我的词表</button>
+              <button class="nav-child" data-page="bank">生词库</button>
+              <button class="nav-child" data-page="worksheets">练习纸</button>
+            </div>
+          </section>
+          <section class="nav-branch" data-nav-branch="insights">
+            <button class="nav-branch-trigger" data-action="toggle-nav-branch" data-branch="insights" aria-expanded="false" aria-controls="nav-insights">
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1m2-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 3 5"/></svg></span>
+              <span class="nav-branch-label"><strong>辅导与管理</strong><small>Insights &amp; System</small></span>
+              <svg class="branch-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-children" id="nav-insights">
+              <button class="nav-child" data-page="teacher">教师视图</button>
+              <button class="nav-child" data-page="mistakes">错题本</button>
+              <button class="nav-child" data-page="settings">设置</button>
+            </div>
+          </section>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" data-action="menu" aria-label="打开菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div class="breadcrumb"><strong id="page-title">今日学习</strong></div>
+          <div class="top-actions">
+            <button class="button button-quiet accessibility-pill" data-action="quick-access" aria-label="打开无障碍设置"><span class="aa-mark">Aa</span><span>无障碍</span></button>
+          </div>
+        </header>
+        <div id="app" class="page-content" tabindex="-1"></div>
+      </main>
+    </div>
+    <div id="modal-root"></div>
+    <div id="quick-access-root"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
